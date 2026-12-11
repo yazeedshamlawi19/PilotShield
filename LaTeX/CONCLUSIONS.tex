@@ -1,0 +1,8 @@
+\section{Conclusions}\label{sec:conc}
+Public pilots make MIMO-OFDM channel estimation an easy target: in our evaluation, an attacker as strong as the signal reduced the standard receiver to 0--74\% packet delivery, and pilot spoofing did so without raising any alarm. PilotShield adds to an open-source LS/MMSE estimator a defense layer with four parts: keyed pilots, an exact residual test, a null-space diagnosis that names the attack, and recovery that combines covariance-weighted re-estimation with spatial nulling. It delivered 99.6--100\% of packets under six attacks at JSR 0~dB, detected every attack from $-15$~dB, named 97.4\% of attacked frames correctly and raised no false alarm in 6000 clean frames. The ablations show that both halves matter: secret pilots alone only move the damage from pilots to data, and recovery alone cannot see a spoofed channel. Future work includes tracking the channel within a frame for mobile users, an optimized real-time implementation, a key agreement protocol, and measurements with software-defined radios.
+
+\section*{Acknowledgment}
+This work was carried out for the Wireless Communication Systems and Security course at An-Najah National University under the supervision of Dr.\ Jehad Hamamreh, and builds on the open-source MIMO-OFDM channel estimation project of \cite{baserepo}.
+
+\section*{Reproducibility}
+The source code, laboratory, experiment harness, raw results and figures are available at \url{https://github.com/yazeedshamlawi19/PilotShield}. The laboratory starts with \texttt{bash start.sh}, the tests with \texttt{docker compose run --rm tests}, and the full experiments, which regenerate every number and figure in this paper from fixed seeds, with \texttt{docker compose run --rm experiments}.

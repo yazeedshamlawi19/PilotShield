@@ -1,0 +1,14 @@
+\begin{abstract}
+Every MIMO-OFDM receiver in Wi-Fi, 4G and 5G estimates the radio channel from pilots, reference symbols whose positions and values are fixed by the standard. An attacker who knows them can disable a link with far less power than wideband jamming, or replay them so that the receiver adopts a false channel while raising no alarm. This paper presents PilotShield, a defense layer built on an open-source least-squares and MMSE channel estimator for MIMO-OFDM. PilotShield derives the pilot positions and values of every frame from a shared key with HMAC-SHA256, tests the residual of the channel fit against an exact Gamma threshold, and uses a null-space probe on the spare receive antennas to locate interference without knowing the data. The location of the interference names the attack, one of six types, and selects the recovery: interference-covariance learning, whitened re-estimation, spatial nulling and weighted soft decisions. In a 2$\times$4 MIMO-OFDM link carrying patient-monitor data, with the attacker as strong as the signal, the standard receiver delivers 0--74\% of packets under the six attacks while PilotShield delivers 99.6--100\%. The same detector that catches every spoofing frame with keyed pilots catches none with public pilots. PilotShield raised no false alarm in 6000 clean frames and named the attack correctly in 97.4\% of attacked frames. A five-container laboratory that exchanges real OFDM samples, the experiments and 23 unit tests are released so that the results can be reproduced with one command.
+\end{abstract}
+
+\begin{IEEEkeywords}
+MIMO-OFDM, channel estimation, pilot spoofing, pilot jamming, physical layer security, anti-jamming, attack diagnosis.
+\end{IEEEkeywords}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{Figures/graphical_abstract.pdf}
+\caption{Graphical abstract. Public pilots let an attacker jam, spoof or null the channel estimate of a MIMO-OFDM link. PilotShield hides the pilots with a key, detects and names the attack, and recovers the data using the spare receive antennas. With the attacker as strong as the signal, it delivers 99.6--100\% of packets where the standard receiver delivers 0--74\%.}
+\label{fig:ga}
+\end{figure*}

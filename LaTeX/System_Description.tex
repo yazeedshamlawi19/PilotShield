@@ -1,0 +1,25 @@
+\section{System Description}\label{sec:system}
+\subsection{MIMO-OFDM Link}
+A patient monitor (Alice) sends ECG samples to a nurse station (Bob). Alice transmits $N_t=2$ spatial streams over $K=256$ subcarriers with a 16-sample cyclic prefix; Bob receives with $N_r=4$ antennas. A frame has 14 OFDM symbols. One subcarrier in every 8 carries a pilot, giving 448 pilots per frame (12.5\%). Data are QPSK, protected by the rate-1/2, constraint-length-7 convolutional code of IEEE 802.11 \cite{ieee80211} and a CRC-16, and split into 8 packets of 95 bytes. After cyclic-prefix removal and the FFT, the received vector on subcarrier $k$ of symbol $m$ is
+\begin{equation}
+\mathbf{y}_{m,k}=\mathbf{H}_k\mathbf{x}_{m,k}+\mathbf{G}_k\mathbf{j}_{m,k}+\mathbf{w}_{m,k},\label{eq:model}
+\end{equation}
+where $\mathbf{H}_k\in\mathbb{C}^{4\times2}$ is the frequency response of an 8-tap Rayleigh channel with an exponential power profile, $\mathbf{G}_k$ that of the independent channel from the attacker, $\mathbf{j}_{m,k}$ the attacker's symbol and $\mathbf{w}_{m,k}$ white noise of variance $\sigma^2$ per antenna. The signal-to-noise ratio is 15~dB.
+
+\subsection{Base Project}
+The base project \cite{baserepo} estimates the $N_tL$ channel taps from the pilots. Writing $\mathbf{f}_k$ for the first $L$ columns of the DFT matrix at subcarrier $k$, each pilot $p$ contributes a row $\mathbf{a}_p=[x_{p,1}\mathbf{f}_{k_p}^T,\;x_{p,2}\mathbf{f}_{k_p}^T]$ to a training matrix $\mathbf{A}$, and the received pilots stack into $\mathbf{Y}_p$. The LS and MMSE estimates are
+\begin{align}
+\hat{\mathbf{h}}_{\mathrm{LS}}&=(\mathbf{A}^H\mathbf{A})^{-1}\mathbf{A}^H\mathbf{Y}_p,\label{eq:ls}\\
+\hat{\mathbf{h}}_{\mathrm{MMSE}}&=(\mathbf{A}^H\mathbf{A}+\sigma^2\mathbf{I})^{-1}\mathbf{A}^H\mathbf{Y}_p,\label{eq:mmse}
+\end{align}
+followed by MMSE equalization. We re-implemented both in Python with $L=16$, the cyclic-prefix length. The original MATLAB code fixes the channel length at two taps when it builds $\mathbf{A}$; our version works for any length, which a unit test verifies with 8 taps.
+
+\subsection{Threat Model}
+The attacker, Eve, has one antenna, knows the public standard and is synchronized with the frames, but does not know the key. Her average power relative to the signal is the jammer-to-signal ratio (JSR); every attack below spends the same power. Four attacks need only public knowledge: pilot jamming (noise on the public pilot subcarriers), pilot spoofing (a replay of the public pilot values), partial-band jamming (noise on a random 12.5\% of subcarriers, redrawn every symbol) and wideband jamming (noise on all subcarriers). Two stress cases give Eve more than she would normally have: pilot nulling \cite{clancy2011}, which cancels the public pilots exactly and needs her to know the victim's channel, and a leaked key, where she jams the secret pilots themselves. Fig.~\ref{fig:arch} shows the system.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{Figures/architecture.pdf}
+\caption{PilotShield architecture. Alice and Eve send time-domain samples to the radio channel (Air), which adds both through independent multipath fading plus noise. Bob decodes each frame with the standard receiver and with PilotShield. Only Alice and Bob hold the pilot key.}
+\label{fig:arch}
+\end{figure}

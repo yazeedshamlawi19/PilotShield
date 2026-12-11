@@ -1,0 +1,60 @@
+\documentclass[a4paper,10pt]{IEEEtran}
+\newcommand{\DocTitleText}{PilotShield: Keyed Pilots, Attack Diagnosis, and Spatial Recovery for Secure Channel Estimation in MIMO-OFDM Systems}
+\newcommand{\DocAuthorBlock}{\IEEEauthorblockN{Yazeed Shamlawi}}
+\newcommand{\DocAffiliation}{\IEEEauthorblockA{Student ID: 12429535\\Faculty of Information Technology and Artificial Intelligence\\An-Najah National University, Nablus, Palestine\\Course: Wireless Communication Systems and Security\\Course Instructor: Dr. Jehad Hamamreh}}
+
+\usepackage{silence}
+\WarningFilter{latex}{Command \showhyphens has changed}
+\WarningFilter{caption}{Unknown document class}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{balance}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\let\labelindent\relax
+\usepackage{mathtools,bm}
+\usepackage{array,multirow,booktabs}
+\usepackage{hyphenat}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[utf8]{inputenc}
+\usepackage[table]{xcolor}
+\definecolor{headbg}{HTML}{14312B}
+\definecolor{psband}{HTML}{0B6E5F}
+\definecolor{pscol}{HTML}{DDF0EA}
+\definecolor{psink}{HTML}{075548}
+\definecolor{rowalt}{HTML}{F3F6F5}
+\usepackage{url}
+
+\microtypesetup{stretch=20,shrink=20}
+\color{black!80}
+\makeatletter
+\def\tablename{Table}
+\makeatother
+\setlength{\columnsep}{16pt}
+\setlist{nosep}
+
+\begin{document}
+
+\title{\DocTitleText}
+\author{\DocAuthorBlock\\\DocAffiliation}
+
+\maketitle
+\pagestyle{empty}
+\thispagestyle{empty}
+
+\input{Abstract}
+\input{Introduction}
+\input{System_Description}
+\input{Proposed_Method}
+\input{Implementation}
+\input{Performance_Analysis}
+\input{CONCLUSIONS}
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{References}
+\end{document}

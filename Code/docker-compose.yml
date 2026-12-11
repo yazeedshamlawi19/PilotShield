@@ -1,0 +1,60 @@
+name: pilotshield
+
+x-node: &node
+  image: pilotshield:1.0
+  build: .
+  networks: [radio]
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  alice:                # transmitter: the patient monitor
+    <<: *node
+    command: python lab/alice.py
+    secrets: [pilot_key]
+  bob:                  # receiver: the nurse station
+    <<: *node
+    command: python lab/bob.py
+    secrets: [pilot_key]
+  eve:                  # attacker: has the public standard, never the key
+    <<: *node
+    command: python lab/eve.py
+  air:                  # the radio channel: multipath, noise, superposition
+    <<: *node
+    command: python lab/air.py
+    depends_on: [alice, bob, eve]
+  console:              # dashboard and attack buttons
+    <<: *node
+    command: python lab/console.py
+    networks: [radio, front]
+    ports: ["127.0.0.1:8080:8080"]
+
+  # on demand: docker compose run --rm tests | experiments
+  tests:
+    <<: *node
+    profiles: [tools]
+    restart: "no"
+    networks: []
+    network_mode: none
+    command: python -m pytest -q -p no:cacheprovider
+  experiments:
+    <<: *node
+    profiles: [tools]
+    restart: "no"
+    networks: []
+    network_mode: none
+    environment: {RESULTS_DIR: /results}
+    volumes: ["../Results:/results"]
+    command: python experiments/run.py
+
+networks:
+  radio:
+    internal: true      # no route to the Internet
+  front: {}
+
+secrets:
+  pilot_key:
+    file: ./secrets/pilot.key

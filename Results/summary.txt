@@ -1,0 +1,191 @@
+
+PER in %, mean ± std over seeds
+none            0 Base LS   0.00±0.00 | Base MMSE   0.00±0.00 | Secret pilots   0.00±0.00 | Secret + excision   0.00±0.00 | Public + recovery   0.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+pilot_jam     -15 Base LS   0.00±0.00 | Base MMSE   0.00±0.00 | Secret pilots   0.00±0.00 | Secret + excision   0.00±0.00 | Public + recovery   0.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+pilot_jam     -10 Base LS   0.00±0.00 | Base MMSE   0.00±0.00 | Secret pilots   0.67±0.14 | Secret + excision   0.58±0.14 | Public + recovery   0.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+pilot_jam      -5 Base LS   0.00±0.00 | Base MMSE   0.00±0.00 | Secret pilots  38.25±1.15 | Secret + excision  31.42±0.95 | Public + recovery   0.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+pilot_jam       0 Base LS  27.58±5.44 | Base MMSE  27.58±5.44 | Secret pilots  98.33±1.42 | Secret + excision  95.67±1.38 | Public + recovery   0.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+pilot_jam       5 Base LS  94.67±2.08 | Base MMSE  94.67±2.08 | Secret pilots 100.00±0.00 | Secret + excision 100.00±0.00 | Public + recovery   0.17±0.14 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+pilot_jam      10 Base LS 100.00±0.00 | Base MMSE 100.00±0.00 | Secret pilots 100.00±0.00 | Secret + excision 100.00±0.00 | Public + recovery   3.58±1.01 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+pilot_jam      15 Base LS 100.00±0.00 | Base MMSE 100.00±0.00 | Secret pilots 100.00±0.00 | Secret + excision 100.00±0.00 | Public + recovery  24.67±4.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+pilot_spoof   -15 Base LS   0.08±0.14 | Base MMSE   0.08±0.14 | Secret pilots   0.00±0.00 | Secret + excision   0.00±0.00 | Public + recovery   0.08±0.14 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+pilot_spoof   -10 Base LS  16.92±4.69 | Base MMSE  16.92±4.69 | Secret pilots   0.00±0.00 | Secret + excision   0.00±0.00 | Public + recovery  16.92±4.61 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+pilot_spoof    -5 Base LS  82.00±2.14 | Base MMSE  82.00±2.14 | Secret pilots  21.08±2.50 | Secret + excision  14.08±3.76 | Public + recovery  82.00±2.14 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+pilot_spoof     0 Base LS  99.17±0.72 | Base MMSE  99.17±0.72 | Secret pilots  98.58±1.38 | Secret + excision  94.50±0.43 | Public + recovery  99.17±0.72 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+pilot_spoof     5 Base LS 100.00±0.00 | Base MMSE 100.00±0.00 | Secret pilots 100.00±0.00 | Secret + excision 100.00±0.00 | Public + recovery 100.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+pilot_spoof    10 Base LS 100.00±0.00 | Base MMSE 100.00±0.00 | Secret pilots 100.00±0.00 | Secret + excision 100.00±0.00 | Public + recovery 100.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+pilot_spoof    15 Base LS 100.00±0.00 | Base MMSE 100.00±0.00 | Secret pilots 100.00±0.00 | Secret + excision 100.00±0.00 | Public + recovery 100.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+pilot_null    -15 Base LS   0.00±0.00 | Base MMSE   0.00±0.00 | Secret pilots   0.00±0.00 | Secret + excision   0.00±0.00 | Public + recovery   0.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+pilot_null    -10 Base LS   0.42±0.52 | Base MMSE   0.42±0.52 | Secret pilots   0.00±0.00 | Secret + excision   0.00±0.00 | Public + recovery   0.42±0.52 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+pilot_null     -5 Base LS 100.00±0.00 | Base MMSE 100.00±0.00 | Secret pilots   0.00±0.00 | Secret + excision   0.00±0.00 | Public + recovery 100.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+pilot_null      0 Base LS 100.00±0.00 | Base MMSE 100.00±0.00 | Secret pilots   0.00±0.00 | Secret + excision   0.00±0.00 | Public + recovery 100.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+pilot_null      5 Base LS 100.00±0.00 | Base MMSE 100.00±0.00 | Secret pilots   0.00±0.00 | Secret + excision   0.00±0.00 | Public + recovery 100.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+pilot_null     10 Base LS 100.00±0.00 | Base MMSE 100.00±0.00 | Secret pilots   0.00±0.00 | Secret + excision   0.00±0.00 | Public + recovery 100.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+pilot_null     15 Base LS 100.00±0.00 | Base MMSE 100.00±0.00 | Secret pilots   0.00±0.00 | Secret + excision   0.00±0.00 | Public + recovery 100.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+hopping       -15 Base LS   0.00±0.00 | Base MMSE   0.00±0.00 | Secret pilots   0.00±0.00 | Secret + excision   0.00±0.00 | Public + recovery   0.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+hopping       -10 Base LS   1.42±1.18 | Base MMSE   1.42±1.18 | Secret pilots   1.00±1.30 | Secret + excision   1.25±1.30 | Public + recovery   0.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+hopping        -5 Base LS  33.58±7.47 | Base MMSE  33.58±7.47 | Secret pilots  37.75±4.50 | Secret + excision  30.25±3.91 | Public + recovery   0.17±0.14 | PilotShield   0.08±0.14 | Genie   0.00±0.00
+hopping         0 Base LS  98.58±0.29 | Base MMSE  98.58±0.29 | Secret pilots  98.67±0.52 | Secret + excision  95.58±1.77 | Public + recovery   0.08±0.14 | PilotShield   0.42±0.52 | Genie   0.00±0.00
+hopping         5 Base LS 100.00±0.00 | Base MMSE 100.00±0.00 | Secret pilots 100.00±0.00 | Secret + excision  99.92±0.14 | Public + recovery   0.42±0.52 | PilotShield   0.33±0.29 | Genie   0.00±0.00
+hopping        10 Base LS 100.00±0.00 | Base MMSE 100.00±0.00 | Secret pilots 100.00±0.00 | Secret + excision 100.00±0.00 | Public + recovery   0.08±0.14 | PilotShield   0.17±0.29 | Genie   0.00±0.00
+hopping        15 Base LS 100.00±0.00 | Base MMSE 100.00±0.00 | Secret pilots 100.00±0.00 | Secret + excision 100.00±0.00 | Public + recovery   0.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+barrage       -15 Base LS   0.00±0.00 | Base MMSE   0.00±0.00 | Secret pilots   0.00±0.00 | Secret + excision   0.00±0.00 | Public + recovery   0.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+barrage       -10 Base LS   0.00±0.00 | Base MMSE   0.00±0.00 | Secret pilots   0.00±0.00 | Secret + excision   0.00±0.00 | Public + recovery   0.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+barrage        -5 Base LS   5.17±1.18 | Base MMSE   5.17±1.18 | Secret pilots   4.00±1.89 | Secret + excision   5.33±0.95 | Public + recovery   0.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+barrage         0 Base LS  91.58±4.22 | Base MMSE  91.58±4.22 | Secret pilots  92.92±2.63 | Secret + excision  94.75±2.18 | Public + recovery   0.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+barrage         5 Base LS 100.00±0.00 | Base MMSE 100.00±0.00 | Secret pilots 100.00±0.00 | Secret + excision 100.00±0.00 | Public + recovery   0.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+barrage        10 Base LS 100.00±0.00 | Base MMSE 100.00±0.00 | Secret pilots 100.00±0.00 | Secret + excision 100.00±0.00 | Public + recovery   0.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+barrage        15 Base LS 100.00±0.00 | Base MMSE 100.00±0.00 | Secret pilots 100.00±0.00 | Secret + excision 100.00±0.00 | Public + recovery   0.83±0.38 | PilotShield   0.25±0.43 | Genie   0.00±0.00
+key_leak      -15 Base LS   0.00±0.00 | Base MMSE   0.00±0.00 | Secret pilots   0.00±0.00 | Secret + excision   0.00±0.00 | Public + recovery   0.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+key_leak      -10 Base LS   0.00±0.00 | Base MMSE   0.00±0.00 | Secret pilots   0.00±0.00 | Secret + excision   0.00±0.00 | Public + recovery   0.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+key_leak       -5 Base LS   0.33±0.14 | Base MMSE   0.33±0.14 | Secret pilots   0.25±0.43 | Secret + excision   2.42±1.04 | Public + recovery   0.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+key_leak        0 Base LS  25.58±1.81 | Base MMSE  25.58±1.81 | Secret pilots  26.00±3.03 | Secret + excision  57.67±5.06 | Public + recovery   0.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+key_leak        5 Base LS  95.25±3.53 | Base MMSE  95.25±3.53 | Secret pilots  96.42±2.31 | Secret + excision  99.50±0.50 | Public + recovery   0.00±0.00 | PilotShield   0.00±0.00 | Genie   0.00±0.00
+key_leak       10 Base LS 100.00±0.00 | Base MMSE 100.00±0.00 | Secret pilots 100.00±0.00 | Secret + excision 100.00±0.00 | Public + recovery   3.42±0.38 | PilotShield   4.08±0.29 | Genie   0.00±0.00
+key_leak       15 Base LS 100.00±0.00 | Base MMSE 100.00±0.00 | Secret pilots 100.00±0.00 | Secret + excision 100.00±0.00 | Public + recovery  18.67±2.27 | PilotShield  19.33±2.50 | Genie   0.00±0.00
+
+BER in %, mean ± std over seeds
+none            0 Base LS   0.02±0.00 | Base MMSE   0.02±0.00 | Secret pilots   0.02±0.00 | Secret + excision   0.02±0.00 | Public + recovery   0.02±0.00 | PilotShield   0.02±0.00 | Genie   0.02±0.00
+pilot_jam     -15 Base LS   0.10±0.04 | Base MMSE   0.10±0.04 | Secret pilots   0.41±0.04 | Secret + excision   0.39±0.04 | Public + recovery   0.10±0.00 | PilotShield   0.09±0.02 | Genie   0.03±0.00
+pilot_jam     -10 Base LS   0.46±0.04 | Base MMSE   0.46±0.04 | Secret pilots   1.21±0.02 | Secret + excision   1.17±0.02 | Public + recovery   0.19±0.03 | PilotShield   0.23±0.02 | Genie   0.03±0.01
+pilot_jam      -5 Base LS   2.15±0.18 | Base MMSE   2.15±0.18 | Secret pilots   2.52±0.05 | Secret + excision   2.36±0.04 | Public + recovery   0.46±0.04 | PilotShield   0.56±0.01 | Genie   0.04±0.01
+pilot_jam       0 Base LS   7.48±0.39 | Base MMSE   7.48±0.39 | Secret pilots   4.24±0.08 | Secret + excision   3.55±0.03 | Public + recovery   1.49±0.09 | PilotShield   1.16±0.04 | Genie   0.04±0.00
+pilot_jam       5 Base LS  15.14±0.43 | Base MMSE  15.14±0.43 | Secret pilots   7.36±0.10 | Secret + excision   4.53±0.02 | Public + recovery   4.43±0.23 | PilotShield   1.89±0.05 | Genie   0.04±0.00
+pilot_jam      10 Base LS  23.30±0.45 | Base MMSE  23.30±0.45 | Secret pilots  12.87±0.09 | Secret + excision   5.22±0.04 | Public + recovery   7.88±0.03 | PilotShield   2.75±0.06 | Genie   0.04±0.01
+pilot_jam      15 Base LS  30.61±0.66 | Base MMSE  30.61±0.66 | Secret pilots  19.81±0.23 | Secret + excision   5.65±0.03 | Public + recovery  10.32±0.15 | PilotShield   3.58±0.05 | Genie   0.04±0.00
+pilot_spoof   -15 Base LS   2.43±0.06 | Base MMSE   2.43±0.06 | Secret pilots   0.39±0.02 | Secret + excision   0.38±0.01 | Public + recovery   2.43±0.06 | PilotShield   0.08±0.01 | Genie   0.04±0.01
+pilot_spoof   -10 Base LS   7.63±0.74 | Base MMSE   7.63±0.74 | Secret pilots   1.46±0.13 | Secret + excision   1.42±0.11 | Public + recovery   7.63±0.74 | PilotShield   0.18±0.03 | Genie   0.03±0.01
+pilot_spoof    -5 Base LS  14.96±1.33 | Base MMSE  14.96±1.33 | Secret pilots   3.08±0.03 | Secret + excision   2.96±0.07 | Public + recovery  14.96±1.32 | PilotShield   0.50±0.02 | Genie   0.04±0.01
+pilot_spoof     0 Base LS  20.78±0.72 | Base MMSE  20.78±0.72 | Secret pilots   4.93±0.11 | Secret + excision   4.23±0.04 | Public + recovery  20.78±0.72 | PilotShield   1.10±0.03 | Genie   0.04±0.00
+pilot_spoof     5 Base LS  24.72±0.13 | Base MMSE  24.72±0.13 | Secret pilots   7.82±0.27 | Secret + excision   5.10±0.05 | Public + recovery  24.72±0.14 | PilotShield   1.88±0.07 | Genie   0.04±0.00
+pilot_spoof    10 Base LS  26.20±0.72 | Base MMSE  26.20±0.72 | Secret pilots  13.55±0.45 | Secret + excision   5.63±0.06 | Public + recovery  26.20±0.72 | PilotShield   2.90±0.12 | Genie   0.06±0.00
+pilot_spoof    15 Base LS  26.75±0.11 | Base MMSE  26.75±0.11 | Secret pilots  20.50±0.37 | Secret + excision   5.89±0.03 | Public + recovery  26.76±0.12 | PilotShield   3.85±0.02 | Genie   0.04±0.00
+pilot_null    -15 Base LS   0.06±0.01 | Base MMSE   0.06±0.01 | Secret pilots   0.08±0.02 | Secret + excision   0.08±0.01 | Public + recovery   0.06±0.01 | PilotShield   0.12±0.01 | Genie   0.02±0.01
+pilot_null    -10 Base LS   3.72±0.26 | Base MMSE   3.72±0.26 | Secret pilots   1.84±0.03 | Secret + excision   1.65±0.03 | Public + recovery   3.72±0.26 | PilotShield   2.22±0.01 | Genie   0.02±0.00
+pilot_null     -5 Base LS  50.14±0.25 | Base MMSE  50.14±0.25 | Secret pilots   3.18±0.03 | Secret + excision   3.18±0.04 | Public + recovery  50.14±0.25 | PilotShield   3.16±0.04 | Genie   0.02±0.00
+pilot_null      0 Base LS  50.18±1.04 | Base MMSE  50.18±1.04 | Secret pilots   3.15±0.02 | Secret + excision   3.15±0.02 | Public + recovery  50.18±1.04 | PilotShield   3.14±0.04 | Genie   0.02±0.00
+pilot_null      5 Base LS  50.08±0.16 | Base MMSE  50.08±0.16 | Secret pilots   3.15±0.02 | Secret + excision   3.15±0.02 | Public + recovery  50.08±0.16 | PilotShield   3.15±0.01 | Genie   0.01±0.00
+pilot_null     10 Base LS  49.65±0.29 | Base MMSE  49.65±0.29 | Secret pilots   3.15±0.02 | Secret + excision   3.14±0.02 | Public + recovery  49.65±0.29 | PilotShield   3.14±0.02 | Genie   0.02±0.01
+pilot_null     15 Base LS  50.02±0.27 | Base MMSE  50.02±0.27 | Secret pilots   3.16±0.03 | Secret + excision   3.15±0.03 | Public + recovery  50.02±0.27 | PilotShield   3.15±0.01 | Genie   0.02±0.01
+hopping       -15 Base LS   0.43±0.02 | Base MMSE   0.43±0.02 | Secret pilots   0.43±0.02 | Secret + excision   0.42±0.02 | Public + recovery   0.15±0.01 | PilotShield   0.15±0.01 | Genie   0.04±0.00
+hopping       -10 Base LS   1.20±0.04 | Base MMSE   1.20±0.04 | Secret pilots   1.21±0.07 | Secret + excision   1.17±0.06 | Public + recovery   0.27±0.03 | PilotShield   0.28±0.03 | Genie   0.04±0.01
+hopping        -5 Base LS   2.47±0.12 | Base MMSE   2.47±0.12 | Secret pilots   2.44±0.11 | Secret + excision   2.32±0.08 | Public + recovery   0.54±0.04 | PilotShield   0.54±0.07 | Genie   0.04±0.01
+hopping         0 Base LS   4.26±0.09 | Base MMSE   4.26±0.09 | Secret pilots   4.29±0.08 | Secret + excision   3.57±0.07 | Public + recovery   1.15±0.05 | PilotShield   1.15±0.09 | Genie   0.05±0.01
+hopping         5 Base LS   7.10±0.08 | Base MMSE   7.10±0.08 | Secret pilots   7.25±0.10 | Secret + excision   4.51±0.02 | Public + recovery   1.93±0.06 | PilotShield   1.83±0.01 | Genie   0.04±0.00
+hopping        10 Base LS  12.48±0.29 | Base MMSE  12.48±0.29 | Secret pilots  12.34±0.09 | Secret + excision   5.23±0.02 | Public + recovery   2.75±0.03 | PilotShield   2.75±0.05 | Genie   0.04±0.01
+hopping        15 Base LS  20.40±0.57 | Base MMSE  20.40±0.57 | Secret pilots  20.31±0.37 | Secret + excision   5.71±0.06 | Public + recovery   3.71±0.03 | PilotShield   3.77±0.03 | Genie   0.05±0.01
+barrage       -15 Base LS   0.23±0.05 | Base MMSE   0.23±0.05 | Secret pilots   0.23±0.05 | Secret + excision   0.23±0.05 | Public + recovery   0.09±0.03 | PilotShield   0.09±0.03 | Genie   0.06±0.02
+barrage       -10 Base LS   1.05±0.08 | Base MMSE   1.05±0.08 | Secret pilots   1.08±0.07 | Secret + excision   1.14±0.07 | Public + recovery   0.16±0.02 | PilotShield   0.16±0.03 | Genie   0.11±0.02
+barrage        -5 Base LS   4.56±0.12 | Base MMSE   4.56±0.12 | Secret pilots   4.56±0.15 | Secret + excision   4.83±0.12 | Public + recovery   0.21±0.02 | PilotShield   0.22±0.03 | Genie   0.13±0.01
+barrage         0 Base LS  12.30±0.43 | Base MMSE  12.30±0.43 | Secret pilots  12.39±0.66 | Secret + excision  12.85±0.54 | Public + recovery   0.41±0.06 | PilotShield   0.41±0.06 | Genie   0.18±0.03
+barrage         5 Base LS  23.51±0.37 | Base MMSE  23.51±0.37 | Secret pilots  23.42±0.12 | Secret + excision  23.89±0.19 | Public + recovery   0.87±0.12 | PilotShield   0.89±0.15 | Genie   0.16±0.03
+barrage        10 Base LS  33.27±0.44 | Base MMSE  33.27±0.44 | Secret pilots  33.24±0.34 | Secret + excision  33.26±0.38 | Public + recovery   2.60±0.10 | PilotShield   2.63±0.13 | Genie   0.20±0.02
+barrage        15 Base LS  39.53±0.15 | Base MMSE  39.53±0.15 | Secret pilots  39.67±0.13 | Secret + excision  39.23±0.16 | Public + recovery   6.11±0.25 | PilotShield   6.11±0.31 | Genie   0.18±0.02
+key_leak      -15 Base LS   0.09±0.01 | Base MMSE   0.09±0.01 | Secret pilots   0.11±0.02 | Secret + excision   0.17±0.01 | Public + recovery   0.11±0.01 | PilotShield   0.12±0.00 | Genie   0.02±0.00
+key_leak      -10 Base LS   0.41±0.03 | Base MMSE   0.41±0.03 | Secret pilots   0.44±0.05 | Secret + excision   0.82±0.05 | Public + recovery   0.18±0.01 | PilotShield   0.19±0.01 | Genie   0.02±0.00
+key_leak       -5 Base LS   2.27±0.05 | Base MMSE   2.27±0.05 | Secret pilots   2.26±0.25 | Secret + excision   3.72±0.47 | Public + recovery   0.48±0.02 | PilotShield   0.47±0.02 | Genie   0.02±0.00
+key_leak        0 Base LS   7.10±0.24 | Base MMSE   7.10±0.24 | Secret pilots   7.13±0.41 | Secret + excision   9.25±0.67 | Public + recovery   1.49±0.04 | PilotShield   1.51±0.04 | Genie   0.02±0.00
+key_leak        5 Base LS  15.31±0.91 | Base MMSE  15.31±0.91 | Secret pilots  15.50±0.06 | Secret + excision  17.05±0.14 | Public + recovery   4.23±0.10 | PilotShield   4.26±0.16 | Genie   0.02±0.00
+key_leak       10 Base LS  23.43±0.64 | Base MMSE  23.43±0.64 | Secret pilots  23.05±0.31 | Secret + excision  24.35±0.18 | Public + recovery   7.84±0.20 | PilotShield   7.82±0.25 | Genie   0.02±0.00
+key_leak       15 Base LS  30.78±0.32 | Base MMSE  30.78±0.32 | Secret pilots  30.84±0.49 | Secret + excision  31.51±0.53 | Public + recovery   9.72±0.39 | PilotShield   9.83±0.39 | Genie   0.01±0.00
+
+channel error NMSE in dB
+none            0 Base MMSE  -26.2 | Secret pilots  -26.2 | Secret + excision  -26.2 | Public + recovery  -26.2 | PilotShield  -26.2
+pilot_jam     -15 Base MMSE  -16.7 | Secret pilots  -23.1 | Secret + excision  -25.5 | Public + recovery  -18.3 | PilotShield  -25.7
+pilot_jam     -10 Base MMSE  -12.0 | Secret pilots  -20.1 | Secret + excision  -25.4 | Public + recovery  -14.5 | PilotShield  -25.6
+pilot_jam      -5 Base MMSE   -7.2 | Secret pilots  -15.6 | Secret + excision  -25.5 | Public + recovery  -11.5 | PilotShield  -25.5
+pilot_jam       0 Base MMSE   -2.1 | Secret pilots  -11.1 | Secret + excision  -25.6 | Public + recovery   -9.1 | PilotShield  -25.6
+pilot_jam       5 Base MMSE    2.7 | Secret pilots   -6.2 | Secret + excision  -25.6 | Public + recovery   -7.5 | PilotShield  -25.6
+pilot_jam      10 Base MMSE    7.9 | Secret pilots   -1.0 | Secret + excision  -25.5 | Public + recovery   -5.3 | PilotShield  -25.5
+pilot_jam      15 Base MMSE   12.6 | Secret pilots    3.7 | Secret + excision  -25.5 | Public + recovery   -3.2 | PilotShield  -25.5
+pilot_spoof   -15 Base MMSE   -6.0 | Secret pilots  -23.2 | Secret + excision  -25.5 | Public + recovery   -6.0 | PilotShield  -25.8
+pilot_spoof   -10 Base MMSE   -0.9 | Secret pilots  -20.0 | Secret + excision  -25.5 | Public + recovery   -0.9 | PilotShield  -25.6
+pilot_spoof    -5 Base MMSE    4.1 | Secret pilots  -15.8 | Secret + excision  -25.5 | Public + recovery    4.1 | PilotShield  -25.6
+pilot_spoof     0 Base MMSE    9.0 | Secret pilots  -11.1 | Secret + excision  -25.5 | Public + recovery    9.0 | PilotShield  -25.6
+pilot_spoof     5 Base MMSE   14.1 | Secret pilots   -6.0 | Secret + excision  -25.6 | Public + recovery   14.1 | PilotShield  -25.6
+pilot_spoof    10 Base MMSE   19.1 | Secret pilots   -1.1 | Secret + excision  -25.5 | Public + recovery   19.0 | PilotShield  -25.5
+pilot_spoof    15 Base MMSE   24.0 | Secret pilots    3.8 | Secret + excision  -25.6 | Public + recovery   24.0 | PilotShield  -25.6
+pilot_null    -15 Base MMSE   -5.9 | Secret pilots  -23.2 | Secret + excision  -25.4 | Public + recovery   -5.9 | PilotShield  -25.6
+pilot_null    -10 Base MMSE   -0.9 | Secret pilots  -20.0 | Secret + excision  -25.6 | Public + recovery   -0.9 | PilotShield  -25.6
+pilot_null     -5 Base MMSE    0.0 | Secret pilots  -19.3 | Secret + excision  -25.4 | Public + recovery    0.0 | PilotShield  -25.5
+pilot_null      0 Base MMSE    0.0 | Secret pilots  -19.2 | Secret + excision  -25.5 | Public + recovery    0.0 | PilotShield  -25.5
+pilot_null      5 Base MMSE    0.0 | Secret pilots  -19.2 | Secret + excision  -25.6 | Public + recovery    0.0 | PilotShield  -25.7
+pilot_null     10 Base MMSE    0.0 | Secret pilots  -19.2 | Secret + excision  -25.5 | Public + recovery    0.0 | PilotShield  -25.6
+pilot_null     15 Base MMSE    0.0 | Secret pilots  -19.3 | Secret + excision  -25.5 | Public + recovery    0.0 | PilotShield  -25.5
+hopping       -15 Base MMSE  -23.1 | Secret pilots  -23.1 | Secret + excision  -25.4 | Public + recovery  -25.6 | PilotShield  -25.5
+hopping       -10 Base MMSE  -20.1 | Secret pilots  -20.0 | Secret + excision  -25.6 | Public + recovery  -25.7 | PilotShield  -25.7
+hopping        -5 Base MMSE  -15.9 | Secret pilots  -15.9 | Secret + excision  -25.6 | Public + recovery  -25.7 | PilotShield  -25.7
+hopping         0 Base MMSE  -11.0 | Secret pilots  -11.0 | Secret + excision  -25.5 | Public + recovery  -25.6 | PilotShield  -25.5
+hopping         5 Base MMSE   -6.3 | Secret pilots   -6.2 | Secret + excision  -25.5 | Public + recovery  -25.6 | PilotShield  -25.5
+hopping        10 Base MMSE   -1.3 | Secret pilots   -1.4 | Secret + excision  -25.6 | Public + recovery  -25.6 | PilotShield  -25.6
+hopping        15 Base MMSE    4.4 | Secret pilots    4.3 | Secret + excision  -25.4 | Public + recovery  -25.4 | PilotShield  -25.4
+barrage       -15 Base MMSE  -23.1 | Secret pilots  -23.1 | Secret + excision  -22.6 | Public + recovery  -23.4 | PilotShield  -23.4
+barrage       -10 Base MMSE  -20.1 | Secret pilots  -20.0 | Secret + excision  -19.0 | Public + recovery  -21.0 | PilotShield  -21.0
+barrage        -5 Base MMSE  -15.7 | Secret pilots  -15.8 | Secret + excision  -14.2 | Public + recovery  -17.5 | PilotShield  -17.6
+barrage         0 Base MMSE  -11.2 | Secret pilots  -11.1 | Secret + excision   -9.4 | Public + recovery  -14.1 | PilotShield  -13.9
+barrage         5 Base MMSE   -6.0 | Secret pilots   -6.1 | Secret + excision   -4.3 | Public + recovery  -11.0 | PilotShield  -11.0
+barrage        10 Base MMSE   -1.1 | Secret pilots   -1.1 | Secret + excision    0.7 | Public + recovery   -8.7 | PilotShield   -8.7
+barrage        15 Base MMSE    3.8 | Secret pilots    3.9 | Secret + excision    5.7 | Public + recovery   -7.1 | PilotShield   -7.1
+key_leak      -15 Base MMSE  -16.5 | Secret pilots  -16.4 | Secret + excision  -15.1 | Public + recovery  -18.2 | PilotShield  -18.0
+key_leak      -10 Base MMSE  -12.1 | Secret pilots  -12.0 | Secret + excision  -10.4 | Public + recovery  -14.7 | PilotShield  -14.8
+key_leak       -5 Base MMSE   -7.1 | Secret pilots   -7.2 | Secret + excision   -5.3 | Public + recovery  -11.6 | PilotShield  -11.5
+key_leak        0 Base MMSE   -2.2 | Secret pilots   -2.2 | Secret + excision   -0.5 | Public + recovery   -9.3 | PilotShield   -9.2
+key_leak        5 Base MMSE    2.8 | Secret pilots    2.8 | Secret + excision    4.6 | Public + recovery   -7.5 | PilotShield   -7.4
+key_leak       10 Base MMSE    7.5 | Secret pilots    7.7 | Secret + excision    9.5 | Public + recovery   -5.4 | PilotShield   -5.4
+key_leak       15 Base MMSE   12.9 | Secret pilots   12.9 | Secret + excision   14.6 | Public + recovery   -3.2 | PilotShield   -3.2
+
+detection rate in % (public-pilot detector / PilotShield)
+pilot_jam    -35:0/0  -30:12/0  -25:100/0  -20:100/40  -15:100/100  -10:100/100
+pilot_spoof  -35:0/0  -30:0/0  -25:0/0  -20:0/41  -15:0/100  -10:0/100
+pilot_null   -35:0/0  -30:0/0  -25:0/0  -20:0/43  -15:0/100  -10:0/100
+hopping      -35:0/0  -30:0/0  -25:0/0  -20:34/36  -15:100/100  -10:100/100
+barrage      -35:0/0  -30:0/0  -25:0/0  -20:36/37  -15:100/100  -10:100/100
+key_leak     -35:0/0  -30:10/8  -25:100/100  -20:100/100  -15:100/100  -10:100/100
+false alarms %: Public + recovery: 0.00 PilotShield: 0.00
+
+noise power error (dB) -> false alarms %, packets lost %
+-1.0 0.00 0.00
+0.0 0.00 0.00
+0.5 0.00 0.00
+1.0 1.00 0.00
+1.5 99.50 0.00
+
+attacker antennas, packets lost %
+barrage 1 Base MMSE 91.6 PilotShield 0.0 Genie 0.0
+barrage 2 Base MMSE 91.8 PilotShield 0.0 Genie 0.0
+barrage 3 Base MMSE 90.1 PilotShield 0.0 Genie 0.0
+barrage 4 Base MMSE 91.2 PilotShield 3.8 Genie 0.3
+pilot_spoof 1 Base MMSE 99.2 PilotShield 0.0 Genie 0.0
+pilot_spoof 2 Base MMSE 100.0 PilotShield 0.0 Genie 0.0
+pilot_spoof 3 Base MMSE 100.0 PilotShield 0.0 Genie 0.0
+pilot_spoof 4 Base MMSE 100.0 PilotShield 0.0 Genie 0.0
+
+Doppler, packets lost %
+none 0.0 Base MMSE 0.0 PilotShield 0.0 alarm 0
+none 0.002 Base MMSE 0.0 PilotShield 0.0 alarm 0
+none 0.005 Base MMSE 0.0 PilotShield 0.0 alarm 6
+none 0.01 Base MMSE 0.0 PilotShield 0.0 alarm 100
+none 0.02 Base MMSE 0.0 PilotShield 0.0 alarm 100
+pilot_spoof 0.0 Base MMSE 99.2 PilotShield 0.0 alarm 100
+pilot_spoof 0.002 Base MMSE 99.9 PilotShield 0.0 alarm 100
+pilot_spoof 0.005 Base MMSE 100.0 PilotShield 0.9 alarm 100
+pilot_spoof 0.01 Base MMSE 100.0 PilotShield 3.9 alarm 100
+pilot_spoof 0.02 Base MMSE 100.0 PilotShield 31.8 alarm 100
+
+wideband plain noise without OFDM structure, packets lost %
+-5 Base MMSE 3.9 PilotShield 0.0
+0 Base MMSE 92.1 PilotShield 0.0
+5 Base MMSE 100.0 PilotShield 0.0
+10 Base MMSE 100.0 PilotShield 0.0
+
+confusion counts (rows true: none, pilot_jam, pilot_spoof, pilot_null, hopping, barrage, key_leak)
+ [[ 150    0    0    0    0    0    0]
+ [   1 1049    0    0    0    0    0]
+ [   0    0 1050    0    0    0    0]
+ [   0    0    0 1050    0    0    0]
+ [   1    0    0    0 1049    0    0]
+ [   0    0    0    0    0 1050    0]
+ [   0    4    0    0    0  156  890]]
+correct name over attacked frames: 97.43%
+
+receiver time per frame (ms): {'none': {'base_ms': 2.4196199999551027, 'shield_ms': 4.710336500011181}, 'pilot_spoof': {'base_ms': 2.570840999851498, 'shield_ms': 123.5415404999003}}

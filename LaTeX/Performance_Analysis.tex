@@ -1,0 +1,89 @@
+\section{Performance Analysis}\label{sec:results}
+\subsection{Setup and Baselines}
+Seven receivers decode every frame. Each sees the same channel, noise and attacker waveform, and an attacker always targets the pilot pattern in use, public or secret:
+\begin{itemize}[leftmargin=*]
+\item Base LS and Base MMSE: the base project \eqref{eq:ls}, \eqref{eq:mmse} with public pilots;
+\item Secret pilots: keyed pilots \eqref{eq:keyed} with plain MMSE, the randomization idea of \cite{clancy2011};
+\item Secret + excision: keyed pilots with jammed-pilot excision in the style of \cite{han2008};
+\item Public + recovery: our diagnosis and recovery with public pilots, an ablation without the key;
+\item PilotShield: the full method;
+\item Genie: the true channel and interference covariance, an upper bound.
+\end{itemize}
+Each scenario is run with three seeds of 50 frames (400 packets per seed) for JSR from $-15$ to $15$~dB, and we report the mean and standard deviation over seeds. Detection is measured separately on 100 frames per seed and JSR, false alarms on 2000 clean frames per seed. A packet counts as delivered only if its CRC and contents are correct. Base LS and Base MMSE give identical packet results, so only MMSE is shown.
+
+\subsection{Packet Delivery}
+Table~\ref{tab:main} gives the delivery at JSR 0~dB, and Fig.~\ref{fig:per} the loss over the whole range. Without an attack all receivers deliver 100\%, so the protection costs nothing on a clean link. The standard receiver fails at $-10$~dB under spoofing and partial-band jamming, at $-5$~dB under nulling and wideband jamming, and at 0~dB under pilot jamming. PilotShield loses no more than 0.5\% of packets under any of the four public-knowledge attacks or pilot nulling at any JSR up to 15~dB, and its channel error under pilot attacks stays within 0.7~dB of the clean value ($-25.6$ versus $-26.2$~dB).
+
+\begin{table*}[!t]
+\centering
+\caption{Packets Delivered and Channel Estimation Error at JSR 0\,dB (mean $\pm$ std over 3 seeds, 1200 packets per cell)}
+\label{tab:main}
+\renewcommand{\arraystretch}{1.32}
+\setlength{\tabcolsep}{5.2pt}
+\begin{tabular}{lcccccccc}
+\rowcolor{headbg}
+ & \multicolumn{6}{c}{\color{white}\textbf{Packets delivered (\%)}} & \multicolumn{2}{c}{\color{white}\textbf{Channel NMSE (dB)}}\\
+\rowcolor{headbg}
+\color{white}\textbf{Attack} & \color{white}Standard & \color{white}Secret & \color{white}Secret + & \color{white}Public + & \cellcolor{psband}\color{white}\textbf{Pilot-} & \color{white}Genie & \color{white}Standard & \cellcolor{psband}\color{white}\textbf{Pilot-}\\
+\rowcolor{headbg}
+ & \color{white}(base project) & \color{white}pilots only & \color{white}excision & \color{white}recovery & \cellcolor{psband}\color{white}\textbf{Shield} & \color{white}bound & & \cellcolor{psband}\color{white}\textbf{Shield}\\
+No attack & 100.0 & 100.0 & 100.0 & 100.0 & \cellcolor{pscol}\textbf{\color{psink}100.0} & 100.0 & $-26.2$ & \cellcolor{pscol}\textbf{\color{psink}$-26.2$} \\
+\rowcolor{rowalt}Pilot jamming & 72.4\,{\scriptsize$\pm$5.4} & 1.7\,{\scriptsize$\pm$1.4} & 4.3\,{\scriptsize$\pm$1.4} & 100.0 & \cellcolor{pscol}\textbf{\color{psink}100.0} & 100.0 & $-2.1$ & \cellcolor{pscol}\textbf{\color{psink}$-25.6$} \\
+Pilot spoofing & 0.8\,{\scriptsize$\pm$0.7} & 1.4\,{\scriptsize$\pm$1.4} & 5.5\,{\scriptsize$\pm$0.4} & 0.8\,{\scriptsize$\pm$0.7} & \cellcolor{pscol}\textbf{\color{psink}100.0} & 100.0 & $+9.0$ & \cellcolor{pscol}\textbf{\color{psink}$-25.6$} \\
+\rowcolor{rowalt}Pilot nulling & 0.0 & 100.0 & 100.0 & 0.0 & \cellcolor{pscol}\textbf{\color{psink}100.0} & 100.0 & $0.0$ & \cellcolor{pscol}\textbf{\color{psink}$-25.5$} \\
+Partial-band jamming & 1.4\,{\scriptsize$\pm$0.3} & 1.3\,{\scriptsize$\pm$0.5} & 4.4\,{\scriptsize$\pm$1.8} & 99.9\,{\scriptsize$\pm$0.1} & \cellcolor{pscol}\textbf{\color{psink}99.6\,{\scriptsize$\pm$0.5}} & 100.0 & $-11.0$ & \cellcolor{pscol}\textbf{\color{psink}$-25.5$} \\
+\rowcolor{rowalt}Wideband jamming & 8.4\,{\scriptsize$\pm$4.2} & 7.1\,{\scriptsize$\pm$2.6} & 5.3\,{\scriptsize$\pm$2.2} & 100.0 & \cellcolor{pscol}\textbf{\color{psink}100.0} & 100.0 & $-11.2$ & \cellcolor{pscol}\textbf{\color{psink}$-13.9$} \\
+Leaked pilot key & 74.4\,{\scriptsize$\pm$1.8} & 74.0\,{\scriptsize$\pm$3.0} & 42.3\,{\scriptsize$\pm$5.1} & 100.0 & \cellcolor{pscol}\textbf{\color{psink}100.0} & 100.0 & $-2.2$ & \cellcolor{pscol}\textbf{\color{psink}$-9.2$} \\
+\arrayrulecolor{headbg}\specialrule{1.2pt}{0pt}{0pt}
+\end{tabular}
+\\[3pt]
+{\footnotesize Shaded columns: PilotShield. Secret + excision follows \cite{han2008}; Public + recovery is PilotShield without the key; the genie knows the true channel and interference covariance.}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.9\textwidth]{Figures/per_vs_jsr.pdf}
+\caption{Packets lost versus attacker power (mean $\pm$ std over 3 seeds, 1200 packets per point). PilotShield stays near zero for every attack except a leaked key at JSR $\geq10$~dB.}
+\label{fig:per}
+\end{figure*}
+
+\subsection{Why Both Parts Are Needed}
+The ablations explain the mechanism. Keyed pilots alone defeat pilot nulling, which needs the pilot values, but they do not help against spoofing at 0~dB (1.4\%) and are worse than the standard receiver against pilot jamming (1.7\% versus 72.4\%). The reason is that, with secret pilots, the public pilot subcarriers carry data: the energy that Eve aims at them now corrupts data symbols, and a receiver that assumes white noise gives those symbols confident but wrong soft bits, which defeat the decoder. With public pilots the same energy hits only pilots. Hiding the pilots therefore moves the damage; it does not remove it. Excision \cite{han2008} repairs the channel estimate ($-25.6$~dB) but leaves the corrupted data untouched, so delivery stays at 4--6\%.
+
+Recovery alone, without the key, handles every attack that does not imitate the pilots: 100\% under pilot jamming, wideband jamming and a leaked key, and 99.9\% under partial-band jamming. Against spoofing and nulling it fails exactly like the standard receiver (0.8\% and 0\%), because the replayed pilots fit the channel model perfectly, the residual stays below the limit and the detector never fires. Only the combination delivers under all six attacks.
+
+The gains under partial-band and wideband jamming come from the antenna array. With two spare receive antennas, the covariance \eqref{eq:cov} captures Eve's spatial signature and the filter \eqref{eq:irc} nulls it. This is the MIMO part of the defense: a single-antenna receiver could hide its pilots but could not null a wideband jammer. A crude jammer that ignores the OFDM structure and transmits plain noise without a cyclic prefix was also tested: at 0~dB it destroys 92.1\% of the standard receiver's packets and none of PilotShield's.
+
+\subsection{Detection and Diagnosis}
+Fig.~\ref{fig:det} shows the detection rate. With keyed pilots, every attack is detected in 100\% of frames from JSR $-15$~dB, and in 36--43\% at $-20$~dB except a leaked key, which is detected from $-25$~dB. The same detector with public pilots catches pilot jamming earlier, because the energy is concentrated on the pilots it tests, but catches 0\% of spoofing and nulling at any power. In 6000 clean frames PilotShield raised no false alarm.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.86\textwidth]{Figures/detection.pdf}
+\caption{Attacks detected versus attacker power, for the same detector with public and with secret pilots (100 frames per seed and point). With public pilots, spoofing and nulling are never detected.}
+\label{fig:det}
+\end{figure*}
+
+Fig.~\ref{fig:conf} shows how the attacks were named over all 7350 attacked frames of the delivery experiment: 97.4\% correctly. Pilot jamming, spoofing, nulling, partial-band and wideband jamming are named correctly in at least 99.9\% of frames. Most errors are weak leaked-key attacks at $-15$~dB that are reported as wideband jamming; at these powers no packet is lost, and from $-5$~dB the leaked key is named in every frame.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.85\columnwidth]{Figures/confusion.pdf}
+\caption{Attack diagnosis over all JSR values of the delivery experiment (\% of frames per true attack).}
+\label{fig:conf}
+\end{figure}
+
+\subsection{Robustness and Cost}
+The 1~dB margin in \eqref{eq:detect} keeps false alarms at zero when the noise level is overestimated or underestimated by up to 0.5~dB; at $+1$~dB they reach the designed 1\% and at $+1.5$~dB nearly every frame alarms, although no packet is lost because recovery then finds little to correct. Fig.~\ref{fig:limits} shows two further limits. With up to three attacker antennas PilotShield loses no packet under wideband jamming; with four, as many as Bob has, 3.8\% are lost (the genie loses 0.3\%). Under mobility, PilotShield assumes a channel that is constant within a frame. At a Doppler-symbol-time product of 0.005, about 21~km/h at 3.5~GHz with the 15~kHz numerology of 5G NR \cite{3gpp38211}, it loses 0.9\% of packets under spoofing; at 0.02 (about 86~km/h) it loses 31.8\%, with time variation modelled by the Jakes spectrum \cite{jakes1974}. Motion alone also raises alarms from 0.01 upwards, without losing data.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.86\textwidth]{Figures/limits.pdf}
+\caption{Limits of PilotShield at JSR 0~dB. Left: packets lost as Eve adds antennas. Right: packets lost as the terminals move.}
+\label{fig:limits}
+\end{figure*}
+
+The receiver is a Python prototype on one core. On a clean frame it needs 4.7~ms against 2.4~ms for the base MMSE receiver, because only the test is added; under attack the three recovery passes take about 124~ms per frame.
+
+\subsection{Discussion and Limitations}
+The results are obtained with a simulated Rayleigh channel, not radio hardware, and with perfect synchronization; attacks on timing and frequency synchronization \cite{shahriar2015} are out of scope. The channel is assumed constant within a frame, which limits the method at high speed. If the key leaks and Eve is 10--15~dB stronger than the signal, 4--19\% of packets are lost, although the attack is named so that the key can be changed. A pilot key protects the channel estimate only; the data still need ordinary encryption, and the key must be agreed by a separate protocol. Finally, the recovery loop in Python is about 50 times slower than the base receiver and would need an optimized implementation for real-time modems.

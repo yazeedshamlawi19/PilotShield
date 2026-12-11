@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>PilotShield lab</title>
+<style>
+:root{--ink:#14231f;--mute:#5b6b66;--line:#d5deda;--bg:#eef2f0;--card:#fff;--std:#b4531a;--ps:#0b6e5f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,"DejaVu Sans",sans-serif}
+main{max-width:1240px;margin:auto;padding:18px 22px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}h2{font-size:16px;margin:0}small,.mute{color:var(--mute)}
+#bar{margin:14px 0;padding:14px 18px;border-radius:8px;background:var(--ps);color:#fff;min-height:84px}
+#bar.on{background:#8f1d2c}#bar b{font-size:20px;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.top{display:flex;justify-content:space-between;align-items:baseline}
+.num{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.std .num{color:var(--std)}.ps .num{color:var(--ps)}
+canvas{width:100%;display:block;margin-top:8px}
+.row{display:flex;gap:16px;align-items:flex-start}.row>div{flex:1;min-width:0}.row>div.sq{flex:0 0 190px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+button{font:inherit;padding:8px 13px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
+button.sel{background:var(--ink);color:#fff;border-color:var(--ink)}button:focus-visible{outline:3px solid #7fb9ae}
+label{margin-left:auto;font-variant-numeric:tabular-nums}input{vertical-align:middle}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+</style><main>
+<header><h1>PilotShield: patient monitor over a 2×4 MIMO-OFDM link</h1><span class="mute" id="fr">waiting for the first frame</span></header>
+<div id="bar" role="status"><b>Starting</b><span></span></div>
+<div class="two">
+<section class="card std"><div class="top"><h2>Standard receiver (public pilots)</h2><span><span class="num" id="p0">–</span> <small>delivered, last 10 s</small></span></div>
+<canvas id="e0" height="150"></canvas><div class="row"><div class="sq"><canvas id="c0" height="190"></canvas></div><div><small>Packets delivered per frame</small><canvas id="h0" height="165"></canvas></div></div></section>
+<section class="card ps"><div class="top"><h2>PilotShield (secret pilots)</h2><span><span class="num" id="p1">–</span> <small>delivered, last 10 s</small></span></div>
+<canvas id="e1" height="150"></canvas><div class="row"><div class="sq"><canvas id="c1" height="190"></canvas></div><div><small>Packets delivered per frame</small><canvas id="h1" height="165"></canvas></div></div></section>
+</div>
+<div class="card ctl"><b>Eve transmits:</b><span id="btn"></span>
+<label>Power vs. signal <input id="jsr" type="range" min="-20" max="10" value="0"> <span id="jv">0 dB</span></label></div>
+</main><script>
+const $=i=>document.getElementById(i),COL=['#b4531a','#0b6e5f'],KEEP=40,SHOW=5
+const K=[['none','Nothing'],['pilot_jam','Pilot jamming'],['pilot_spoof','Pilot spoofing'],['hopping','Partial-band'],['barrage','Wideband']]
+let kind='none',last=0,ecg=[[],[]],hist=[[],[]]
+function paint(){$('jv').textContent=$('jsr').value+' dB';[...$('btn').children].forEach(b=>{const on=b.dataset.k==kind;b.className=on?'sel':'';b.setAttribute('aria-pressed',on)})}
+function send(){paint();const jsr=+$('jsr').value
+ fetch('/attack',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,jsr})}).catch(()=>{})}
+K.forEach(([k,t])=>{const b=document.createElement('button');b.dataset.k=k;b.textContent=t;b.style.marginRight='6px';b.onclick=()=>{kind=k;send()};$('btn').append(b)})
+$('jsr').oninput=()=>$('jv').textContent=$('jsr').value+' dB';$('jsr').onchange=send
+function cv(id){const c=$(id),r=devicePixelRatio||1,w=c.clientWidth,h=+(c.dataset.h||(c.dataset.h=c.getAttribute('height')));c.width=w*r;c.height=h*r;c.style.height=h+'px';const g=c.getContext('2d');g.scale(r,r);return[g,w,h]}
+function drawEcg(i){const[g,w,h]=cv('e'+i);g.strokeStyle='#e6ecea';for(let x=0;x<w;x+=w/25){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}
+ const f=ecg[i].slice(-SHOW),sw=w/SHOW;let pv=null;f.forEach((p,a)=>p.forEach((s,b)=>{const pw=sw/p.length,x0=(SHOW-f.length+a)*sw+b*pw
+ if(!s){g.fillStyle='#f3d9cc';g.fillRect(x0,0,pw+.5,h);pv=null;return}g.strokeStyle=COL[i];g.lineWidth=1.8;g.beginPath();if(pv)g.moveTo(...pv);for(let k=0;k<s.length;k++){const x=x0+pw*k/(s.length-1),y=h-8-(s.charCodeAt(k)/255)*(h-16);k||pv?g.lineTo(x,y):g.moveTo(x,y);if(k==s.length-1)pv=[x,y]}g.stroke()}))
+ if(f.length&&f.every(p=>p.every(s=>!s))){g.fillStyle='#7a2f0b';g.font='600 18px system-ui,sans-serif';g.textAlign='center';g.fillText('No signal: all packets lost',w/2,h/2+6)}}
+function drawDots(i,d){const[g,w,h]=cv('c'+i),q=v=>w/2+v*w/4;g.strokeStyle='#d5deda';g.strokeRect(.5,.5,w-1,h-1);g.beginPath();g.moveTo(w/2,0);g.lineTo(w/2,h);g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke()
+ g.fillStyle=COL[i]+'88';d.forEach(([x,y])=>{g.beginPath();g.arc(q(x),h/2-y*h/4,2,0,7);g.fill()})}
+function drawHist(i,n){const[g,w,h]=cv('h'+i),b=w/KEEP;g.fillStyle='#eef2f0';g.fillRect(0,0,w,h);g.fillStyle=COL[i];hist[i].forEach((v,a)=>g.fillRect((KEEP-hist[i].length+a)*b,h-h*v/n,b-1.5,h*v/n))}
+async function tick(){try{const s=await(await fetch('/state')).json();if(s.frame&&s.frame!=last){last=s.frame;$('fr').textContent=`frame ${s.frame} · PilotShield ${s.ms} ms`
+ $('bar').className=s.alarm?'on':'';$('bar').children[0].textContent=s.alarm?s.label+' detected':'Link is clean';$('bar').children[1].textContent=s.text.replace(/^[A-Z -]+: /,'').replace(/^./,x=>x.toUpperCase());
+ [s.standard,s.shield].forEach((r,i)=>{ecg[i].push(r.packets.map(p=>p&&atob(p)));ecg[i]=ecg[i].slice(-SHOW);hist[i].push(r.packets.filter(Boolean).length);hist[i]=hist[i].slice(-KEEP)
+ const t=hist[i].slice(-10);$('p'+i).textContent=Math.round(100*t.reduce((a,b)=>a+b)/(t.length*s.words))+'%';drawEcg(i);drawDots(i,r.dots);drawHist(i,s.words)})}}catch(e){}setTimeout(tick,200)}
+paint();tick()
+</script></html>

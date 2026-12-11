@@ -1,0 +1,55 @@
+\section{Problem Statement and Proposed Method}\label{sec:method}
+\subsection{Problem Statement}
+Equations \eqref{eq:ls} and \eqref{eq:mmse} assume that $\mathbf{Y}_p$ contains only the pilots and noise. Under attack, $\mathbf{Y}_p$ also contains $\mathbf{G}_k\mathbf{j}$, and the estimate absorbs it. A replayed pilot adds a term that looks exactly like a second channel, so the fit residual stays small and nothing signals the error. The receiver must therefore (i) make the pilots unpredictable, (ii) decide whether a frame is attacked without knowing its data, (iii) determine what kind of attack it is, because each needs a different remedy, and (iv) recover the data. PilotShield does this in four steps, shown in Fig.~\ref{fig:flow}.
+
+\subsection{Keyed Pilots}
+Alice and Bob share a 128-bit key $\kappa$. For frame number $n$, a byte stream $s=\mathrm{HMAC\text{-}SHA256}(\kappa,\,\text{``PilotShield-v1''}\,\|\,n\,\|\,i)$, $i=0,1,\ldots$, gives each block $b$ of 8 subcarriers in symbol $m$ a secret offset and each pilot a secret QPSK value:
+\begin{equation}
+k_{m,b}=8b+(s_{m,b}\bmod 8),\qquad x_{m,b,t}=\mathcal{Q}(s'_{m,b,t}\bmod 4),\label{eq:keyed}
+\end{equation}
+where $\mathcal{Q}$ maps two bits to a QPSK symbol. Keeping one pilot per block keeps them spread over the band, so $\mathbf{A}^H\mathbf{A}$ stays well conditioned whatever the key is. The frame counter never repeats, and Bob refuses frames with a counter he has already used, so recorded pilots cannot be replayed into a later frame. Without the key, the pilot of a block is equally likely to sit on any of its 8 subcarriers and to take any of 4 values.
+
+\subsection{Detection}
+Without an attack the LS residual $\mathbf{E}=\mathbf{Y}_p-\mathbf{A}\hat{\mathbf{h}}_{\mathrm{LS}}$ is projected Gaussian noise, so its energy follows a Gamma law with known shape \cite{kay1998}:
+\begin{equation}
+\begin{split}
+T&=\frac{\|\mathbf{E}\|_F^2}{\sigma^2}\sim\Gamma\!\big(N_r(N_p-N_tL),1\big),\\
+&\text{alarm if } T>\gamma\,10^{\Delta/10},
+\end{split}\label{eq:detect}
+\end{equation}
+with $N_p=448$ pilots, $\gamma$ the Gamma quantile at false-alarm probability $P_{FA}=1\%$, and a margin $\Delta=1$~dB that absorbs error in the assumed noise level. A test confirms that the false-alarm rate equals $P_{FA}$ exactly at the edge of the margin and is zero inside it.
+
+\subsection{Diagnosis with a Null-Space Probe}
+The data are unknown, so the residual cannot be computed on data subcarriers. With $N_r>N_t$, however, the channel leaves spare dimensions. Let the columns of $\mathbf{Q}_k\in\mathbb{C}^{4\times2}$ span the space orthogonal to the columns of $\hat{\mathbf{H}}_k$. Projecting \eqref{eq:model} removes Alice's signal whatever she sent:
+\begin{equation}
+\mathbf{u}_{m,k}=\mathbf{Q}_k^H\mathbf{y}_{m,k}=\mathbf{Q}_k^H(\mathbf{G}_k\mathbf{j}_{m,k}+\mathbf{w}_{m,k}).\label{eq:probe}
+\end{equation}
+Without interference $\|\mathbf{u}_{m,k}\|^2/\sigma^2\sim\Gamma(2,1)$, so every resource element can be flagged at a false-flag rate of $10^{-3}$; pilots are flagged from their own residual. Four features of the flag pattern name the attack: the flag rate on the public pilot subcarriers $\rho_{\mathrm{pub}}$, on other data $\rho_{\mathrm{oth}}$ and on the secret pilots; the received power on secret pilots relative to data, $\eta$; the lower quartile of the probe energy relative to its clean value, $q$; and a replay score $c\in[0,1]$, the share of the interference on public subcarriers that a fit on the public pilot values explains. The rules are applied in order:
+\begin{itemize}[leftmargin=*]
+\item $\eta>1.5$ and most secret pilots flagged: leaked key;
+\item $q>1.3$, so the whole band is raised: wideband jamming;
+\item $\rho_{\mathrm{pub}}-\rho_{\mathrm{oth}}>0.3$: an attack on the public pilots, which is nulling if the residual anti-correlates with the expected pilots, spoofing if $c>0.35$, and jamming otherwise;
+\item anything else: partial-band jamming.
+\end{itemize}
+
+\subsection{Recovery}
+An initial estimate comes from iteratively re-weighted least squares, which fades out pilots with large residuals. Then three passes repeat the following. The interference-plus-noise covariance is learned from the residuals $\mathbf{e}_p$ of the hit pilots and smoothed over neighbouring subcarriers with a Gaussian kernel $w$ and shrinkage $\beta$:
+\begin{equation}
+\hat{\mathbf{R}}_k=\frac{\sum_p w_{k,k_p}\mathbf{e}_p\mathbf{e}_p^H+\beta\bar{P}\mathbf{I}}{\sum_p w_{k,k_p}+\beta}.\label{eq:cov}
+\end{equation}
+The channel is re-estimated by generalized least squares, weighting hit pilots by $\mathbf{W}_p=\hat{\mathbf{R}}_{k_p}^{-1}$ and clean ones by $\sigma^{-2}\mathbf{I}$:
+\begin{equation}
+\hat{\mathbf{h}}=\arg\min_{\mathbf{h}}\sum_p(\mathbf{y}_p-\mathbf{a}_p\mathbf{h})^H\mathbf{W}_p(\mathbf{y}_p-\mathbf{a}_p\mathbf{h})+L\|\mathbf{h}\|^2.\label{eq:gls}
+\end{equation}
+Data on hit subcarriers are equalized with the interference-aware MMSE filter
+\begin{equation}
+\mathbf{F}_k=(\hat{\mathbf{H}}_k^H\hat{\mathbf{R}}_k^{-1}\hat{\mathbf{H}}_k+\mathbf{I})^{-1}\hat{\mathbf{H}}_k^H\hat{\mathbf{R}}_k^{-1},\label{eq:irc}
+\end{equation}
+which places a spatial null on the attacker's direction, and their soft bits are scaled by the resulting SINR, $\lambda=2\sqrt{2}\,\mathrm{SINR}\cdot\{\Re,\Im\}(\hat{x})$, so that the Viterbi decoder trusts them less. Clean subcarriers keep $\hat{\mathbf{R}}_k=\sigma^2\mathbf{I}$. Every alert carries a readable explanation of the evidence and the action taken, as in Fig.~\ref{fig:log}.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\columnwidth]{Figures/flowchart.pdf}
+\caption{PilotShield receiver logic for one frame. A clean frame costs one LS fit and one test; the diagnosis and recovery loop runs only when the residual exceeds the limit.}
+\label{fig:flow}
+\end{figure}

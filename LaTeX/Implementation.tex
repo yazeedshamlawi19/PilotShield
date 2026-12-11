@@ -1,0 +1,39 @@
+\section{Implementation and Laboratory}\label{sec:lab}
+\subsection{Software}
+PilotShield is written in Python with NumPy and SciPy. The method (pilots, modem, channel, coding, attacks, baselines and the receiver) is pure logic with no network access, so it can be unit-tested without infrastructure; all thresholds live in one configuration file. Twenty-three unit tests cover the building blocks and the expected behaviour: OFDM turns multipath into one gain per subcarrier, the convolutional code matches the IEEE 802.11 impulse response, the LS estimator recovers 8 taps exactly, the false-alarm rate matches its design, a clean link is not harmed, every attack is detected, named and survived, and spoofing is invisible to the same detector with public pilots (Fig.~\ref{fig:s1s2}).
+
+\subsection{Reproducible Laboratory}
+The live laboratory runs as five Docker containers \cite{merkel2014} started by one command: Alice, Bob, Eve, Air and a Console with a web dashboard. They exchange complex time-domain samples through ZeroMQ over an internal network with no route to the Internet. Each second, Air asks Alice and Eve for one frame, convolves each with its own multipath channel, adds noise and passes the sum to Bob. Alice sends every frame twice with the same data, once with public pilots and once with keyed pilots, so Bob can decode it with both receivers side by side. The pilot key is a Docker secret mounted only into Alice and Bob; Eve's container has no copy (Fig.~\ref{fig:s7}). The containers run read-only, unprivileged and with all capabilities dropped.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{Figures/S1.png}\\[3pt]
+\includegraphics[width=\columnwidth]{Figures/S2.png}
+\caption{The laboratory running (top): the five containers are up and the dashboard is published on the local host only. Unit tests (bottom): all 23 pass inside the container.}
+\label{fig:s1s2}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.325\textwidth]{Figures/S3.png}\hfill
+\includegraphics[width=0.325\textwidth]{Figures/S4.png}\hfill
+\includegraphics[width=0.325\textwidth]{Figures/S5.png}
+\caption{Live dashboard. Left: clean link, both receivers deliver 100\% and their QPSK constellations are clean. Middle: pilot spoofing at JSR 0~dB; the standard receiver adopts the fake channel and loses every packet, while PilotShield detects, names and explains the attack and delivers 100\%. Right: wideband jamming; PilotShield learns the attacker's direction and nulls it with the antenna array.}
+\label{fig:dash}
+\end{figure*}
+
+The dashboard (Fig.~\ref{fig:dash}) shows, for each receiver, the ECG rebuilt from the packets that arrived, the equalized constellation and the packets delivered per frame, and has buttons to switch Eve's attack and power. The same switch is available from the terminal, where Bob's log prints one explained line per frame (Fig.~\ref{fig:log}).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{Figures/S6.png}
+\caption{Bob's log under partial-band jamming. The standard receiver delivers 0--1 of 8 packets per frame; PilotShield delivers all 8, names the attack and states the evidence and the action.}
+\label{fig:log}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{Figures/S7.png}
+\caption{The threat model is enforced by the laboratory: the pilot key is mounted into Alice and Bob only, and Eve's container has no secrets directory.}
+\label{fig:s7}
+\end{figure}
