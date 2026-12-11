@@ -20,7 +20,7 @@ No code was copied.
 
 > Course project — Wireless Communication Systems and Security, An-Najah National University.
 > Yazeed Shamlawi (12429535). Course Instructor: Dr. Jehad Hamamreh.
-> Paper: [`Final/Yazeed_Moayed_Shamlawi.pdf`](Final/Yazeed_Moayed_Shamlawi.pdf) · Slides: [`Final/PilotShield_Presentation.pptx`](Final/PilotShield_Presentation.pptx)
+> Paper: [Yazeed_Moayed_Shamlawi.pdf](Final/Yazeed_Moayed_Shamlawi.pdf) · Slides: [PilotShield_Presentation.pptx](Final/PilotShield_Presentation.pptx)
 
 ## Results at a glance
 
